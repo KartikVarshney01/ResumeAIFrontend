@@ -1,0 +1,126 @@
+.app-layout { display: flex; min-height: 100vh; }
+
+.main-content {
+  flex: 1;
+  margin-left: 200px;
+  background: var(--bg-base);
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border);
+  h3 { font-size: 15px; font-weight: 500; }
+  p  { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+}
+
+.content { padding: 20px 24px; }
+
+.export-grid {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 20px;
+}
+
+.export-form {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px;
+  h4 { margin-bottom: 16px; }
+}
+
+.format-selector {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.format-btn {
+  flex: 1;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  cursor: pointer;
+  background: transparent;
+  transition: all 0.15s;
+  &.active {
+    border-color: var(--purple);
+    color: var(--purple);
+    background: var(--purple-dim);
+  }
+  &:hover:not(.active) {
+    border-color: var(--purple);
+    color: var(--purple);
+  }
+}
+
+.form-note {
+  text-align: center;
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 8px;
+}
+
+.error-msg {
+  font-size: 12px;
+  color: var(--coral);
+  margin-bottom: 8px;
+}
+
+.export-history { }
+
+.history-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  h4 { font-size: 13px; font-weight: 500; }
+}
+
+.loading {
+  padding: 16px 0;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.empty-state {
+  padding: 32px;
+  text-align: center;
+  p { color: var(--text-muted); font-size: 13px; }
+}
+
+.export-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-bottom: 8px;
+  transition: border-color 0.15s;
+  &:hover { border-color: var(--purple); }
+}
+
+.export-icon { font-size: 20px; flex-shrink: 0; }
+
+.export-info { flex: 1; }
+
+.export-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-bottom: 2px;
+}
+
+.export-meta  { font-size: 11px; color: var(--text-muted); }
+.export-size  { font-size: 10px; color: var(--text-muted); margin-top: 1px; }

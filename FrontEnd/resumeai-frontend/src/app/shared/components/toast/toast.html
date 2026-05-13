@@ -1,0 +1,19 @@
+<div class="toast-container">
+  <div *ngFor="let toast of toasts$ | async" 
+       class="toast-item" 
+       [class]="toast.type"
+       (click)="remove(toast.id)">
+    <div class="toast-icon">
+      <i class="fas" [ngClass]="{
+        'fa-check-circle': toast.type === 'success',
+        'fa-exclamation-circle': toast.type === 'error',
+        'fa-info-circle': toast.type === 'info',
+        'fa-exclamation-triangle': toast.type === 'warning'
+      }"></i>
+    </div>
+    <div class="toast-content">
+      {{ toast.message }}
+    </div>
+    <button class="toast-close">&times;</button>
+  </div>
+</div>

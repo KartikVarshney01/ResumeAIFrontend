@@ -1,0 +1,125 @@
+<div class="app-layout">
+  <app-sidebar />
+  <main class="main-content">
+
+    <div class="topbar">
+      <div>
+        <h3>Job Matching</h3>
+        <p>Track and score your job applications</p>
+      </div>
+      <button class="btn-primary" (click)="showForm = true">+ Save job</button>
+    </div>
+
+    <!-- Save Job Form Modal -->
+    <div class="form-overlay" *ngIf="showForm">
+      <div class="form-card">
+        <h4>Save new job</h4>
+        <div class="fields-grid">
+          <div class="form-group">
+            <label>Job title *</label>
+            <input type="text" [(ngModel)]="newJob.jobTitle" placeholder="Software Engineer"/>
+          </div>
+          <div class="form-group">
+            <label>Company *</label>
+            <input type="text" [(ngModel)]="newJob.company" placeholder="Google"/>
+          </div>
+          <div class="form-group">
+            <label>Location</label>
+            <input type="text" [(ngModel)]="newJob.location" placeholder="Bangalore"/>
+          </div>
+          <div class="form-group">
+            <label>Salary range</label>
+            <input type="text" [(ngModel)]="newJob.salaryRange" placeholder="20-30 LPA"/>
+          </div>
+          <div class="form-group">
+            <label>Job URL</label>
+            <input type="text" [(ngModel)]="newJob.jobUrl" placeholder="https://..."/>
+          </div>
+          <div class="form-group">
+            <label>Source</label>
+            <select [(ngModel)]="newJob.source">
+              <option value="MANUAL">Manual</option>
+              <option value="LINKEDIN">LinkedIn</option>
+              <option value="NAUKRI">Naukri</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Select Resume</label>
+            <select [(ngModel)]="newJob.resumeId" (change)="onFormResumeSelect()">
+              <option [value]="0">-- Select resume --</option>
+              <option *ngFor="let r of resumes" [value]="r.resumeId">{{ r.title }}</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Job description (for match scoring)</label>
+          <textarea [(ngModel)]="newJob.jobDescription" rows="3"
+            placeholder="Paste the job description..."></textarea>
+        </div>
+        <div class="form-group">
+          <label>Your resume content (for match scoring)</label>
+          <textarea [(ngModel)]="newJob.resumeContent" rows="3"
+            placeholder="Paste your resume content..."></textarea>
+          <small *ngIf="fetchingResume" class="text-teal">Fetching resume content...</small>
+        </div>
+        <div class="error-msg" *ngIf="error">{{ error }}</div>
+        <div class="form-actions">
+          <button class="btn-secondary" (click)="showForm = false; error = ''">Cancel</button>
+          <button class="btn-primary" (click)="saveJob()">Save job</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="content">
+
+      <!-- Filter tabs — no pipe, just count from filteredJobs -->
+      <div class="filter-tabs">
+        <button
+          class="filter-tab"
+          *ngFor="let f of filters"
+          [class.active]="activeFilter === f"
+          (click)="activeFilter = f">
+          {{ f }}
+        </button>
+      </div>
+
+      <!-- Loading -->
+      <div class="loading" *ngIf="loading">Loading jobs...</div>
+
+      <!-- Empty -->
+      <div class="empty-state" *ngIf="!loading && filteredJobs.length === 0">
+        <div class="empty-icon">💼</div>
+        <h4>No jobs found</h4>
+        <p>Save your first job application to start tracking</p>
+        <button class="btn-primary mt-16" (click)="showForm = true">Save job</button>
+      </div>
+
+      <!-- Job list -->
+      <div class="job-list" *ngIf="!loading && filteredJobs.length > 0">
+        <div class="job-card" *ngFor="let job of filteredJobs">
+          <div class="company-logo">{{ job.company[0] }}</div>
+          <div class="job-info">
+            <div class="job-title">{{ job.jobTitle }}</div>
+            <div class="job-meta">
+              {{ job.company }}
+              <span *ngIf="job.location"> · {{ job.location }}</span>
+              <span *ngIf="job.salaryRange"> · {{ job.salaryRange }}</span>
+              <span *ngIf="job.isRemote"> · Remote</span>
+            </div>
+          </div>
+          <div class="match-score" [class]="getScoreClass(job.matchScore)">
+            {{ job.matchScore }}%
+          </div>
+          <select
+            class="status-select"
+            [value]="job.status"
+            (change)="updateStatus(job.jobMatchId, $any($event.target).value)">
+            <option *ngFor="let f of filters.slice(1)" [value]="f">{{ f }}</option>
+          </select>
+          <button class="btn-ghost" (click)="deleteJob(job.jobMatchId)">🗑</button>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>

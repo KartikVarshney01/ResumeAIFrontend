@@ -1,0 +1,60 @@
+.app-layout { display: flex; min-height: 100vh; }
+.main-content { flex: 1; margin-left: 200px; background: var(--bg-base); }
+.topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 24px; background: var(--bg-surface); border-bottom: 1px solid var(--border);
+  h3 { font-size: 15px; font-weight: 500; }
+  p  { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+}
+.content { padding: 20px 24px; }
+.category-tabs { display: flex; gap: 6px; margin-bottom: 16px; flex-wrap: wrap; }
+.cat-tab {
+  padding: 5px 12px; border-radius: 20px; border: 1px solid var(--border);
+  color: var(--text-muted); font-size: 12px; cursor: pointer; background: transparent;
+  &.active { background: var(--purple); color: #fff; border-color: var(--purple); }
+  &:hover:not(.active) { border-color: var(--purple); color: var(--purple); }
+}
+.loading { padding: 24px; color: var(--text-muted); font-size: 13px; }
+.empty-state {
+  display: flex; flex-direction: column; align-items: center;
+  padding: 64px 24px; text-align: center;
+  .empty-icon { font-size: 40px; margin-bottom: 12px; }
+  h4 { margin-bottom: 4px; }
+  p  { color: var(--text-muted); font-size: 13px; }
+}
+.template-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+}
+.template-card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: 10px; overflow: hidden;
+  transition: border-color 0.15s;
+  &:hover { border-color: var(--purple); }
+}
+.template-thumb {
+  height: 140px; background: var(--bg-surface);
+  display: flex; align-items: center; justify-content: center;
+  position: relative; border-bottom: 1px solid var(--border);
+  &.locked { opacity: 0.6; }
+}
+.thumb-lines {
+  width: 50%; display: flex; flex-direction: column; gap: 5px;
+}
+.tl {
+  height: 3px; background: var(--border); border-radius: 2px;
+  &.short  { width: 60%; }
+  &.purple { background: var(--purple-dim2); }
+}
+.lock-overlay {
+  position: absolute; inset: 0; background: rgba(15,14,23,0.6);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; color: var(--amber);
+}
+.template-info { padding: 10px 12px 8px; }
+.template-name { font-size: 13px; font-weight: 500; color: var(--text-primary); margin-bottom: 4px; }
+.template-meta {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 11px; color: var(--text-muted); margin-bottom: 2px;
+}
+.template-usage { font-size: 10px; color: var(--text-muted); margin-bottom: 10px; }
+.btn-primary { margin: 0 12px 12px; width: calc(100% - 24px); }

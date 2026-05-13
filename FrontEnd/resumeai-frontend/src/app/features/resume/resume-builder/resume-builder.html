@@ -1,0 +1,190 @@
+<div class="app-layout">
+  <app-sidebar />
+
+  <main class="builder-layout" *ngIf="!loading && resume">
+
+    <!-- Builder Topbar -->
+    <div class="builder-topbar">
+      <div class="resume-title-area">
+        <input
+          class="title-input"
+          [(ngModel)]="resume.title"
+          placeholder="Resume title"/>
+        <span class="status-badge">{{ resume.status }}</span>
+      </div>
+      <div class="topbar-actions">
+        <span class="ats-score">ATS {{ resume.atsScore }}%</span>
+        <button class="btn-secondary" (click)="saveResume()" [disabled]="saving">
+          {{ saving ? 'Saving...' : 'Save' }}
+        </button>
+        <button class="btn-primary" (click)="exportPdf()">Export PDF</button>
+      </div>
+    </div>
+
+    <div class="builder-body">
+
+      <!-- Sections Sidebar -->
+      <div class="sections-sidebar">
+        <div class="sec-head">Sections</div>
+
+        <!-- Personal Info always first -->
+        <div
+          class="sec-item"
+          [class.active]="activeSection === 'personal'"
+          (click)="activeSection = 'personal'">
+          <div class="sec-dot"></div>
+          Personal info
+        </div>
+
+        <!-- Dynamic sections -->
+        <div
+          class="sec-item"
+          *ngFor="let section of sections; let i = index"
+          [class.active]="activeSection === section.sectionType">
+          <div (click)="activeSection = section.sectionType" class="sec-label-area">
+            <div class="sec-dot"></div>
+            {{ section.title }}
+          </div>
+          <div class="sec-reorder">
+            <button (click)="moveSection(i, -1)" [disabled]="i === 0">↑</button>
+            <button (click)="moveSection(i, 1)" [disabled]="i === sections.length - 1">↓</button>
+          </div>
+        </div>
+
+        <!-- Add Section -->
+        <div class="add-section">
+          <select [(ngModel)]="addingSectionType" class="sec-select">
+            <option value="">+ Add section</option>
+            <option *ngFor="let st of sectionTypes" [value]="st.type">
+              {{ st.label }}
+            </option>
+          </select>
+          <button
+            class="btn-primary"
+            *ngIf="addingSectionType"
+            (click)="addSection()">
+            Add
+          </button>
+        </div>
+      </div>
+
+      <!-- Editor Area -->
+      <div class="editor-area">
+
+        <!-- Personal Info Panel -->
+        <div class="editor-panel" *ngIf="activeSection === 'personal'">
+          <h4 class="panel-title">Personal info</h4>
+          <div class="fields-grid">
+            <div class="form-group">
+              <label>Full name</label>
+              <input type="text" [(ngModel)]="resume.title" placeholder="Your name"/>
+            </div>
+            <div class="form-group">
+              <label>Target job title</label>
+              <input type="text" [(ngModel)]="resume.targetJobTitle" placeholder="e.g. Software Engineer"/>
+            </div>
+            <div class="form-group">
+              <label>Language</label>
+              <select [(ngModel)]="resume.language">
+                <option value="en">English</option>
+                <option value="hi">Hindi</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Template ID</label>
+              <input type="number" [(ngModel)]="resume.templateId"/>
+            </div>
+          </div>
+          <button class="btn-primary" (click)="saveResume()" [disabled]="saving">
+            {{ saving ? 'Saving...' : 'Save changes' }}
+          </button>
+        </div>
+
+        <!-- Section Editor Panel -->
+        <div class="editor-panel" *ngIf="activeSection !== 'personal' && getActiveSection() as section">
+          <div class="panel-header">
+            <h4 class="panel-title">{{ section.title }}</h4>
+            <button class="btn-ghost danger" (click)="deleteSection(section.sectionId)">
+              Delete
+            </button>
+          </div>
+
+          <div class="form-group">
+            <label>Section title</label>
+            <input type="text" [(ngModel)]="section.title" placeholder="Section title"/>
+          </div>
+
+          <div class="form-group">
+            <label>Content</label>
+            <textarea
+              [(ngModel)]="section.content"
+              placeholder="Enter content here..."
+              rows="8">
+            </textarea>
+          </div>
+
+          <div class="panel-actions">
+            <button class="ai-btn" (click)="improveWithAi(section)" [disabled]="requestingAi">
+              {{ requestingAi ? '✦ Improving...' : '✦ Improve with AI' }}
+            </button>
+            <button class="btn-primary" (click)="updateSection(section)">
+              Save section
+            </button>
+          </div>
+        </div>
+
+        <!-- No section selected -->
+        <div class="editor-panel empty-panel"
+          *ngIf="activeSection !== 'personal' && !getActiveSection()">
+          <div class="empty-icon">✦</div>
+          <p>Select a section from the left to edit it</p>
+        </div>
+
+      </div>
+
+      <!-- Live Preview -->
+      <div class="preview-panel">
+        <div class="preview-label">Live preview</div>
+        <div class="preview-page" [style]="template?.cssStyles">
+          <div *ngIf="!template || template.locked" class="default-preview">
+            <div class="preview-name">{{ resume.title }}</div>
+            <div class="preview-role">{{ resume.targetJobTitle }}</div>
+            <div class="preview-divider"></div>
+            <div *ngFor="let section of sections">
+              <div class="preview-section-title">{{ section.title }}</div>
+              <div class="preview-content">{{ section.content | slice:0:100 }}...</div>
+            </div>
+            <div class="lock-overlay-preview" *ngIf="template?.locked">
+               <span>🔒 Premium Template</span>
+               <p>Upgrade to use this design</p>
+            </div>
+          </div>
+          
+          <div *ngIf="template && !template.locked" class="template-preview">
+            <!-- Simple template rendering logic -->
+            <div class="header">
+              <h1>{{ resume.title }}</h1>
+              <p class="role">{{ resume.targetJobTitle }}</p>
+            </div>
+            <div class="sections">
+              <div class="section" *ngFor="let section of sections">
+                <h3>{{ section.title }}</h3>
+                <p>{{ section.content }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ats-display">
+          <span class="badge teal">ATS {{ resume.atsScore }}%</span>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Loading state -->
+  <div class="loading-state" *ngIf="loading">
+    Loading resume...
+  </div>
+
+</div>

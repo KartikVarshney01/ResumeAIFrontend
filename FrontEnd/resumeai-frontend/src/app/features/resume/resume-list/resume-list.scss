@@ -1,0 +1,135 @@
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.main-content {
+  flex: 1;
+  margin-left: 200px;
+  background: var(--bg-base);
+  min-height: 100vh;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border);
+  h3 { font-size: 15px; font-weight: 500; }
+  p  { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+}
+
+.new-form {
+  padding: 16px 24px 0;
+}
+
+.new-form-card {
+  background: var(--bg-card);
+  border: 1px solid var(--purple);
+  border-radius: 10px;
+  padding: 16px;
+  max-width: 480px;
+}
+
+.form-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  margin-top: 12px;
+}
+
+.error-msg {
+  font-size: 12px;
+  color: var(--coral);
+  margin-top: 4px;
+}
+
+.loading {
+  padding: 24px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 64px 24px;
+  text-align: center;
+  .empty-icon { font-size: 40px; margin-bottom: 12px; }
+  h4 { margin-bottom: 4px; }
+  p  { color: var(--text-muted); font-size: 13px; }
+}
+
+.resume-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  padding: 20px 24px;
+}
+
+.resume-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: border-color 0.15s;
+  &:hover { border-color: var(--purple); }
+}
+
+.resume-thumb {
+  height: 120px;
+  background: var(--bg-surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid var(--border);
+}
+
+.thumb-lines {
+  width: 50%;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.tl {
+  height: 3px;
+  background: var(--border);
+  border-radius: 2px;
+  &.short  { width: 60%; }
+  &.purple { background: var(--purple-dim2); }
+}
+
+.resume-info { padding: 12px; }
+
+.resume-title {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-bottom: 3px;
+}
+
+.resume-meta {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.resume-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.resume-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.btn-ghost.danger:hover {
+  color: var(--coral);
+}

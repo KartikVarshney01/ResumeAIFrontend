@@ -1,0 +1,109 @@
+<div class="app-layout">
+  <app-sidebar />
+
+  <main class="main-content">
+    <div class="topbar">
+      <div>
+        <h3>Export</h3>
+        <p>Download your resume as PDF or DOCX</p>
+      </div>
+    </div>
+
+    <div class="content">
+      <div class="export-grid">
+
+        <!-- Request Export Form -->
+        <div class="export-form card">
+          <h4>New export</h4>
+
+          <!-- Format selector -->
+          <div class="format-selector">
+            <button
+              class="format-btn"
+              [class.active]="request.format === 'PDF'"
+              (click)="request.format = 'PDF'">
+              📄 PDF
+            </button>
+            <button
+              class="format-btn"
+              [class.active]="request.format === 'DOCX'"
+              (click)="request.format = 'DOCX'">
+              📝 DOCX
+            </button>
+          </div>
+
+          <div class="form-group">
+            <label>Resume ID</label>
+            <input type="number" [(ngModel)]="request.resumeId" min="1"/>
+          </div>
+
+          <div class="form-group">
+            <label>Full name *</label>
+            <input type="text" [(ngModel)]="request.fullName" placeholder="John Doe"/>
+          </div>
+
+          <div class="form-group">
+            <label>Email *</label>
+            <input type="email" [(ngModel)]="request.email" placeholder="john@email.com"/>
+          </div>
+
+          <div class="form-group">
+            <label>Target job title</label>
+            <input type="text" [(ngModel)]="request.targetJobTitle" placeholder="Software Engineer"/>
+          </div>
+
+          <div class="error-msg" *ngIf="error">{{ error }}</div>
+
+          <button
+            class="btn-primary w-full"
+            (click)="requestExport()"
+            [disabled]="requesting || !request.fullName || !request.email">
+            {{ requesting ? 'Requesting...' : '⬇ Export resume' }}
+          </button>
+
+          <p class="form-note">Free users: 10 PDF exports per day</p>
+        </div>
+
+        <!-- Export History -->
+        <div class="export-history">
+          <div class="history-header">
+            <h4>Export history</h4>
+            <button class="btn-ghost" (click)="loadExports()">↻</button>
+          </div>
+
+          <div class="loading" *ngIf="loading">Loading exports...</div>
+
+          <div class="empty-state" *ngIf="!loading && exports.length === 0">
+            <p>No exports yet — create your first export</p>
+          </div>
+
+          <div class="export-item" *ngFor="let exp of exports">
+            <div class="export-icon">
+              {{ exp.format === 'PDF' ? '📄' : '📝' }}
+            </div>
+            <div class="export-info">
+              <div class="export-title">
+                Resume #{{ exp.resumeId }}
+                <span class="badge purple">{{ exp.format }}</span>
+              </div>
+              <div class="export-meta">{{ exp.requestedAt | date:'medium' }}</div>
+              <div class="export-size" *ngIf="exp.fileSizeBytes">
+                {{ (exp.fileSizeBytes / 1024).toFixed(1) }} KB
+              </div>
+            </div>
+            <span class="badge" [class]="getStatusClass(exp.status)">
+              {{ exp.status }}
+            </span>
+            <button
+              *ngIf="exp.status === 'COMPLETED'"
+              class="btn-primary"
+              (click)="downloadFile(exp.exportJobId, exp.format)">
+              Download
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </main>
+</div>

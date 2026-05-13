@@ -1,0 +1,97 @@
+<div class="app-layout">
+  <app-sidebar />
+
+  <main class="main-content">
+
+    <div class="topbar">
+      <div>
+        <h3>My Resumes</h3>
+        <p>Create and manage your resumes</p>
+      </div>
+      <button class="btn-primary" (click)="showNewForm = true">
+        + New resume
+      </button>
+    </div>
+
+    <!-- New Resume Form -->
+    <div class="new-form" *ngIf="showNewForm">
+      <div class="new-form-card">
+        <h4>Create new resume</h4>
+        <div class="form-group mt-8">
+          <label>Resume title</label>
+          <input
+            type="text"
+            [(ngModel)]="newTitle"
+            placeholder="e.g. Software Engineer at Google"
+            (keyup.enter)="createResume()"/>
+        </div>
+        <div class="error-msg" *ngIf="error">{{ error }}</div>
+        <div class="form-actions">
+          <button class="btn-secondary" (click)="showNewForm = false; error = ''">
+            Cancel
+          </button>
+          <button
+            class="btn-primary"
+            (click)="createResume()"
+            [disabled]="creating || !newTitle.trim()">
+            {{ creating ? 'Creating...' : 'Create' }}
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Loading -->
+    <div class="loading" *ngIf="loading">Loading resumes...</div>
+
+    <!-- Empty state -->
+    <div class="empty-state" *ngIf="!loading && resumes.length === 0 && !showNewForm">
+      <div class="empty-icon">📄</div>
+      <h4>No resumes yet</h4>
+      <p>Create your first resume to get started</p>
+      <button class="btn-primary mt-16" (click)="showNewForm = true">
+        Create resume
+      </button>
+    </div>
+
+    <!-- Resume Grid -->
+    <div class="resume-grid" *ngIf="!loading && resumes.length > 0">
+      <div class="resume-card" *ngFor="let resume of resumes">
+        <div class="resume-thumb">
+          <div class="thumb-lines">
+            <div class="tl purple"></div>
+            <div class="tl"></div>
+            <div class="tl short"></div>
+            <div class="tl"></div>
+          </div>
+        </div>
+        <div class="resume-info">
+          <div class="resume-title">{{ resume.title }}</div>
+          <div class="resume-meta">
+            {{ resume.status }} · {{ resume.updatedAt | date:'mediumDate' }}
+          </div>
+          <div class="resume-footer">
+            <span class="badge teal">ATS {{ resume.atsScore }}%</span>
+            <div class="resume-actions">
+              <button
+                class="btn-ghost"
+                (click)="duplicateResume(resume.resumeId, $event)"
+                title="Duplicate">⧉
+              </button>
+              <button
+                class="btn-ghost danger"
+                (click)="deleteResume(resume.resumeId, $event)"
+                title="Delete">🗑
+              </button>
+              <button
+                class="btn-primary"
+                [routerLink]="['/resumes', resume.resumeId, 'builder']">
+                Edit
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>

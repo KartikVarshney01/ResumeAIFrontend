@@ -1,0 +1,84 @@
+<div class="app-layout">
+  <app-sidebar />
+
+  <main class="main-content">
+
+    <!-- Topbar -->
+    <div class="topbar">
+      @if (user$ | async; as user) {
+        <div>
+          <h3>Welcome back, {{ (user.fullName || 'User').split(' ')[0] }}! 👋</h3>
+          <p>Here's your resume activity overview</p>
+        </div>
+      }
+      <a routerLink="/resumes" class="btn-primary">+ New resume</a>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">My resumes</div>
+        <div class="stat-value purple">{{ resumes.length }}</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Best ATS score</div>
+        <div class="stat-value teal">
+          {{ resumes.length ? bestAtsScore + '%' : '—' }}
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">AI requests left</div>
+        <div class="stat-value">{{ quota ? quota.remainingRequests : '—' }}</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Plan</div>
+        @if (user$ | async; as user) {
+          <div class="stat-value purple">{{ user.subscriptionPlan }}</div>
+        }
+      </div>
+    </div>
+
+    <!-- Recent Resumes -->
+    <div class="section-header">
+      <h4>Recent resumes</h4>
+      <a routerLink="/resumes" class="btn-ghost">View all</a>
+    </div>
+
+    @if (loading) {
+      <div class="loading">Loading resumes...</div>
+    } @else if (resumes.length === 0) {
+      <div class="empty-state">
+        <div class="empty-icon">📄</div>
+        <h4>No resumes yet</h4>
+        <p>Create your first resume to get started</p>
+        <a routerLink="/resumes" class="btn-primary mt-16">Create resume</a>
+      </div>
+    } @else {
+      <div class="resume-grid">
+        @for (resume of resumes.slice(0, 3); track resume.resumeId) {
+          <div class="resume-card">
+            <div class="resume-thumb">
+              <div class="thumb-lines">
+                <div class="tl purple"></div>
+                <div class="tl"></div>
+                <div class="tl short"></div>
+                <div class="tl"></div>
+              </div>
+            </div>
+            <div class="resume-title">{{ resume.title }}</div>
+            <div class="resume-meta">{{ resume.status }} · {{ resume.language }}</div>
+            <div class="resume-footer">
+              <span class="badge teal">ATS {{ resume.atsScore }}%</span>
+              <a [routerLink]="['/resumes', resume.resumeId, 'builder']" class="btn-ghost">Edit</a>
+            </div>
+          </div>
+        }
+        <a routerLink="/resumes" class="resume-card new-card">
+          <div class="plus">+</div>
+          <div>New resume</div>
+        </a>
+      </div>
+    }
+
+  </main>
+</div>

@@ -1,0 +1,61 @@
+<!-- templates.html -->
+<div class="app-layout">
+  <app-sidebar />
+  <main class="main-content">
+    <div class="topbar">
+      <div>
+        <h3>Templates</h3>
+        <p>Choose a template for your resume</p>
+      </div>
+      <span class="badge amber" *ngIf="!isPremium">
+        Upgrade for premium templates
+      </span>
+    </div>
+    <div class="content">
+      <div class="category-tabs">
+        <button
+          class="cat-tab"
+          *ngFor="let cat of categories"
+          [class.active]="activeCategory === cat"
+          (click)="activeCategory = cat">
+          {{ cat }}
+        </button>
+      </div>
+      <div class="loading" *ngIf="loading">Loading templates...</div>
+      <div class="empty-state" *ngIf="!loading && filteredTemplates.length === 0">
+        <div class="empty-icon">🎨</div>
+        <h4>No templates found</h4>
+        <p>Templates will appear here once added by admin</p>
+      </div>
+      <div class="template-grid" *ngIf="!loading && filteredTemplates.length > 0">
+        <div class="template-card" *ngFor="let t of filteredTemplates">
+          <div class="template-thumb" [class.locked]="t.locked">
+            <div class="thumb-lines">
+              <div class="tl purple"></div>
+              <div class="tl"></div>
+              <div class="tl short"></div>
+              <div class="tl"></div>
+            </div>
+            <div class="lock-overlay" *ngIf="t.locked">
+              🔒 Premium
+            </div>
+          </div>
+          <div class="template-info">
+            <div class="template-name">{{ t.name }}</div>
+            <div class="template-meta">
+              {{ t.category }}
+              <span class="badge purple" *ngIf="t.isPremium">Premium</span>
+            </div>
+            <div class="template-usage">{{ t.usageCount }} uses</div>
+          </div>
+          <button
+            class="btn-primary w-full"
+            [disabled]="t.locked"
+            (click)="useTemplate(t.templateId)">
+            {{ t.locked ? '🔒 Upgrade' : 'Use template' }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>

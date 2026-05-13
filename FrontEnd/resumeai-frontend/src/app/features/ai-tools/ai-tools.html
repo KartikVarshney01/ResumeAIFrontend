@@ -1,0 +1,115 @@
+<div class="app-layout">
+  <app-sidebar />
+
+  <main class="main-content">
+    <div class="topbar">
+      <div>
+        <h3>AI Tools</h3>
+        <p>Powered by GPT-4o with Claude fallback</p>
+      </div>
+      <span class="badge purple" *ngIf="quota">
+        {{ quota.remainingRequests }}/{{ quota.monthlyLimit }} requests left
+      </span>
+    </div>
+
+    <div class="content">
+      <div class="ai-grid">
+
+        <!-- Left: Actions + Input -->
+        <div class="left-panel">
+
+          <!-- Quota bar -->
+          <div class="quota-card" *ngIf="quota">
+            <div class="quota-header">
+              <span class="quota-label">Monthly quota</span>
+              <span class="quota-text">{{ quota.usedRequests }}/{{ quota.monthlyLimit }} used</span>
+            </div>
+            <div class="quota-bar">
+              <div class="quota-fill" [style.width.%]="getQuotaPercent()"></div>
+            </div>
+          </div>
+
+          <!-- Resume Selection Buttons -->
+          <div class="form-group">
+            <label>Auto-fill from Resume ({{ resumes.length }} found)</label>
+            <div class="flex gap-8 mt-8" style="flex-wrap: wrap;">
+              <button 
+                *ngFor="let r of resumes" 
+                (click)="resumeId = r.resumeId; onResumeSelect()"
+                class="btn-secondary"
+                [class.active-resume]="resumeId === r.resumeId"
+                style="font-size: 11px; padding: 6px 12px; border: 1px solid var(--purple) !important; color: white !important; display: block !important;">
+                {{ r.title || 'Untitled' }}
+              </button>
+              <button (click)="resumeId = 0; inputText = ''" class="btn-ghost" style="font-size: 11px;">Clear</button>
+            </div>
+            <small *ngIf="fetchingResume" class="text-teal">Fetching resume content...</small>
+          </div>
+
+          <!-- Actions -->
+          <div class="actions-label">Choose an action</div>
+          <div
+            class="action-item"
+            *ngFor="let action of actions"
+            [class.active]="selectedAction === action.id"
+            (click)="selectedAction = action.id">
+            <span class="action-icon">{{ action.icon }}</span>
+            {{ action.label }}
+          </div>
+
+          <!-- Input text -->
+          <div class="form-group">
+            <label>Resume content / bullet point</label>
+            <textarea
+              [(ngModel)]="inputText"
+              placeholder="Paste your resume content or bullet point here..."
+              rows="5">
+            </textarea>
+          </div>
+
+          <!-- Job description (conditional) -->
+          <div class="form-group" *ngIf="needsJobDesc()">
+            <label>Job description</label>
+            <textarea
+              [(ngModel)]="jobDesc"
+              placeholder="Paste the job description here..."
+              rows="4">
+            </textarea>
+          </div>
+
+          <button
+            class="btn-primary w-full"
+            (click)="runAction()"
+            [disabled]="loading || !inputText.trim()">
+            {{ loading ? 'Processing...' : '✦ Run AI' }}
+          </button>
+
+        </div>
+
+        <!-- Right: Result -->
+        <div class="right-panel">
+          <div class="result-label">AI Response</div>
+
+          <div class="loading-state" *ngIf="loading">
+            <div class="spinner"></div>
+            <p>AI is processing your request...</p>
+          </div>
+
+          <div class="error-state" *ngIf="error && !loading">
+            {{ error }}
+          </div>
+
+          <div class="result-box" *ngIf="result && !loading">
+            {{ result }}
+          </div>
+
+          <div class="empty-result" *ngIf="!result && !loading && !error">
+            <div class="empty-icon">✦</div>
+            <p>Select an action and run to see AI response here</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+</div>

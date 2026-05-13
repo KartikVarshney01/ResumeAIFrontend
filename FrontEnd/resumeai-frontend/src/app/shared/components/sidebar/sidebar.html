@@ -1,0 +1,56 @@
+<aside class="sidebar">
+
+  <div class="sidebar-logo">
+    Resume<span>AI</span>
+  </div>
+
+  <nav class="sidebar-nav">
+    <a [routerLink]="'/dashboard'" routerLinkActive="active" class="nav-item">
+      <span class="nav-icon">⊞</span>
+      <span class="nav-label">Dashboard</span>
+    </a>
+    <a [routerLink]="'/resumes'" routerLinkActive="active" class="nav-item">
+      <span class="nav-icon">📄</span>
+      <span class="nav-label">My Resumes</span>
+    </a>
+    <a [routerLink]="'/ai-tools'" routerLinkActive="active" class="nav-item">
+      <span class="nav-icon">✦</span>
+      <span class="nav-label">AI Tools</span>
+    </a>
+    <a [routerLink]="'/templates'" routerLinkActive="active" class="nav-item">
+      <span class="nav-icon">🎨</span>
+      <span class="nav-label">Templates</span>
+    </a>
+    <a [routerLink]="'/job-match'" routerLinkActive="active" class="nav-item">
+      <span class="nav-icon">💼</span>
+      <span class="nav-label">Job Matching</span>
+    </a>
+    <a [routerLink]="'/export'" routerLinkActive="active" class="nav-item">
+      <span class="nav-icon">⬇</span>
+      <span class="nav-label">Export</span>
+    </a>
+    <a [routerLink]="'/notifications'" routerLinkActive="active" class="nav-item">
+      <span class="nav-icon">🔔</span>
+      <span class="nav-label">Notifications</span>
+      <span class="notif-badge" *ngIf="(unreadCount$ | async) as count">
+        {{ count > 0 ? count : '' }}
+      </span>
+    </a>
+    <a [routerLink]="'/billing'" routerLinkActive="active" class="nav-item">
+      <span class="nav-icon">💳</span>
+      <span class="nav-label">Billing</span>
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="user-info" *ngIf="(user$ | async) as user">
+      <div class="avatar">{{ user.fullName ? user.fullName[0] : 'U' }}</div>
+      <div class="user-details">
+        <div class="user-name">{{ user.fullName }}</div>
+        <div class="user-plan">{{ user.subscriptionPlan }} plan</div>
+      </div>
+    </div>
+    <button class="logout-btn" (click)="logout()">Sign out</button>
+  </div>
+
+</aside>
